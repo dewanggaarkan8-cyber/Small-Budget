@@ -94,7 +94,7 @@ const V={
 brands:()=>"<h1>Brands</h1>"+[...new Set(P.slice(0,nOld).map(p=>p.b))].map(b=>`<h2 style="margin:32px 0 16px">${b}</h2>`+grid(P.filter(p=>p.b==b))).join(""),
 "print-shop":()=>`<h1>Small-B Print Shop</h1>${["Artworks","Posters"].map(b=>`<h2 style="margin:32px 0 16px">${b}</h2>`+grid(P.filter(p=>p.b==b))).join("")}<div class="text" style="margin-top:56px"><p>Sablon kaos dan sweatshirt custom untuk komunitas, acara, atau brand kamu. Kirim desain dan jumlahnya, kami balas dengan harga.</p>${link("Tanya harga sablon","Halo Small-B Print Shop, saya mau tanya harga sablon custom.")}</div>`,
 about:()=>`<h1>About</h1><div class="text"><p>SMALL BUDGET adalah brand pakaian lokal dari Indonesia. Kami percaya gaya yang bagus tidak harus mahal.</p><p>Potongan santai, desain sederhana, harga yang ramah di kantong.</p></div>`,
-contact:()=>`<h1>Contact</h1><div class="text"><p>WhatsApp: +${WA}<br>Email: halo@smallbudget.example<br>Instagram: @smallbudget</p>${link("Chat lewat WhatsApp","Halo SMALL BUDGET!")}</div>`};
+contact:()=>`<h1>Contact</h1><div class="text"><p><br>Email: smallbudget.service@gmail.com<br>Instagram: @ssmallbudget</p>${link("Chat lewat WhatsApp","Halo SMALL BUDGET!")}</div>`};
 const main=document.getElementById("main"),dlg=document.getElementById("dlg");
 function render(){const k=V[location.hash.slice(1)]?location.hash.slice(1):"new-arrivals";if(dlg.open)dlg.close();main.innerHTML=V[k]();
 document.querySelectorAll("nav a,.drop a").forEach(a=>a.hash=="#"+k?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
