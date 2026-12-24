@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMALL BUDGET</title>
+<meta name="claude:search" content="Toko online brand pakaian SMALL BUDGET. Pengunjung melihat produk baru, memilih ukuran, lalu memesan lewat WhatsApp. Tampilan putih bersih dengan grid katalog.">
+<style>
+:root{--bg:#fff;--fg:#141414;--mut:#666;--line:#e5e5e5;--tile:#f5f5f5;--bar:#1d35c9;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151619;--fg:#f1f1f1;--mut:#a5a7ad;--line:#303238;--tile:#222429;--bar:#3a52e0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151619;--fg:#f1f1f1;--mut:#a5a7ad;--line:#303238;--tile:#222429;--bar:#3a52e0;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Arial,Helvetica,sans-serif}
+.bar{background:var(--bar);color:#fff;text-align:center;padding:8px;font-size:14px}
+header{text-align:center;padding:24px 16px 8px}
+.logo{font:italic 900 clamp(28px,7vw,42px)/1 "Arial Black",Arial,sans-serif;color:inherit;text-decoration:none;letter-spacing:-.03em}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:18px}
+nav a{color:inherit;text-decoration:none;padding:4px 0}nav a[aria-current]{border-bottom:2px solid}
+main{max-width:1040px;margin:auto;padding:40px 16px 64px;min-height:60vh}
+h1{font-weight:400;font-size:clamp(28px,5vw,40px);text-align:center;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 18px}
+@media(max-width:700px){.grid{gap:28px 10px}}
+button,input,select{font:inherit;color:inherit}
+.card{border:0;background:none;text-align:left;cursor:pointer;padding:0}
+.card svg,.pic svg{display:block;width:100%;background:var(--tile)}
+.card span{display:block;margin-top:10px}.card b{font-size:13px}
+.text{max-width:560px;margin:auto;text-align:center}.text p{margin-bottom:16px}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);border:1px solid var(--fg);padding:12px 22px;cursor:pointer;text-decoration:none;text-align:center}
+.alt{background:none;color:var(--fg)}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);width:min(820px,94vw);max-height:90vh;padding:20px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:640px){.det{grid-template-columns:1fr}.pic{max-width:300px;width:100%;margin:auto}}
+.sizes{display:flex;gap:8px;margin:6px 0 14px}.sizes button{min-width:44px;height:42px;background:none;border:1px solid var(--line);cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px;text-align:center}td,th{border:1px solid var(--line);padding:5px}
+input{width:100%;background:none;border:1px solid var(--line);padding:10px;margin-bottom:10px}
+.act{display:flex;gap:8px;flex-wrap:wrap}.x{float:right;background:none;border:0;font-size:28px;cursor:pointer;line-height:1}
+footer{border-top:1px solid var(--line);text-align:center;padding:20px;font-size:13px;color:var(--mut)}
+/* Responsif: laptop, tablet, HP */
+.grid{max-width:760px;margin:auto}main h2{max-width:760px;margin-inline:auto!important;text-align:center}
+.card{min-width:0}.text{overflow-wrap:anywhere}
+@media(max-width:640px){
+header{padding:18px 12px 4px}nav{gap:2px 16px;font-size:14px;margin-top:10px}nav a{padding:10px 0}
+main{padding:24px 12px 40px}h1{margin-bottom:20px}
+dialog{width:calc(100vw - 16px);max-width:none;max-height:92vh;max-height:92dvh;padding:14px}
+.act .btn{flex:1 1 100%}.x{min-width:44px;min-height:44px}
+.sizes{flex-wrap:wrap}.sizes button{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="bar">New Arrivals: SMALL BUDGET, big style</div>
+<header><a class="logo" href="#new-arrivals">SMALL BUDGET</a>
+<nav><a href="#new-arrivals">New Arrivals</a><a href="#brands">Brands</a><a href="#print-shop">Small-B Print Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main id="main"></main>
+<footer>© 2027 SMALL BUDGET</footer>
+<dialog id="dlg" aria-label="Detail produk"></dialog>
+<script>
+// GANTI dengan nomor WhatsApp toko (format 62...)
+const WA="6287750584478";
+// Untuk foto asli: tambahkan img:"data:image/jpeg;base64,..." pada produk
+const P=[
+["Logo Tee","SMALL BUDGET",180000,"#1b1b1d","SB","tee"],
+["Receh Club Tee","SMALL BUDGET",175000,"#f4f4f2","RECEH CLUB","tee"]
+].map(([n,b,h,c,t,k])=>({n,b,h,c,t,k}));
+const nOld=P.length;
+[["Artworks","Buah Malam 1","#f4f4f2","#333",0],["Posters","Hemat Pangkal Gaya","#1d35c9","#fff","HEMAT"]]
+.forEach(([b,n,c,i,v])=>P.push({n,b,c,i,v,h:b=="Posters"?100000:150000,k:"art"}));
+const rp=v=>v.toLocaleString("id-ID")+" IDR";
+function art(p){if(p.k=="art"&&!p.img){const i=p.i,m=[`<circle cx="92" cy="115" r="35" fill="${i}"/><circle cx="118" cy="112" r="28" fill="${i}" opacity=".8"/><path d="M104 90Q96 55 122 38" stroke="${i}" stroke-width="7" fill="none"/>`,
+`<circle cx="110" cy="70" r="20" fill="${i}"/><path d="M55 175V85l30 35 20-10 40 25-25 8 25 42Z" fill="${i}"/>`,
+[45,70,95,120,145,170].map((y,j)=>`<path d="M62 ${y}q19 ${j%2?18:-25} 38 0t38 0" stroke="${i}" stroke-width="13" fill="none"/>`).join("")][p.v]??`<text x="100" y="110" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="18" fill="${i}">${p.v}</text><path d="M65 130h70M65 75h70" stroke="${i}" stroke-width="4"/>`;
+return`<svg viewBox="0 0 200 200" role="img" aria-label="${p.n}"><rect x="45" y="18" width="110" height="164" fill="${p.c}" stroke="#8886"/>${m}</svg>`}if(p.img)return`<svg viewBox="0 0 200 200"><image href="${p.img}" width="200" height="200"/></svg>`;
+const d=p.k=="tee"?"M70 35Q100 52 130 35L175 58L160 92L142 84V170H58V84L40 92L25 58Z":"M70 35Q100 52 130 35L158 50L184 160L162 165L142 90V170H58V90L38 165L16 160L42 50Z";
+const ink=["#f4f4f2","#b9bbc0","#f0c3cf"].includes(p.c)?"#141414":"#fff";
+return`<svg viewBox="0 0 200 200" role="img" aria-label="${p.n}"><path d="${d}" fill="${p.c}" stroke="#8886"/><text x="100" y="97" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${p.t.length>6?11:17}" fill="${ink}">${p.t}</text></svg>`}
+const grid=l=>`<div class="grid">${l.map(p=>`<button class="card" data-i="${P.indexOf(p)}">${art(p)}<span>${p.n}</span><b>${rp(p.h)}</b></button>`).join("")}</div>`;
+const link=(t,msg)=>`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${t}</a>`;
+const V={
+"new-arrivals":()=>"<h1>New Arrivals</h1>"+grid(P.slice(0,nOld)),
+brands:()=>"<h1>Brands</h1>"+[...new Set(P.slice(0,nOld).map(p=>p.b))].map(b=>`<h2 style="margin:32px 0 16px">${b}</h2>`+grid(P.filter(p=>p.b==b))).join(""),
+"print-shop":()=>`<h1>Small-B Print Shop</h1>${["Artworks","Posters"].map(b=>`<h2 style="margin:32px 0 16px">${b}</h2>`+grid(P.filter(p=>p.b==b))).join("")}<div class="text" style="margin-top:56px"><p>Sablon kaos dan sweatshirt custom untuk komunitas, acara, atau brand kamu. Kirim desain dan jumlahnya, kami balas dengan harga.</p>${link("Tanya harga sablon","Halo Small-B Print Shop, saya mau tanya harga sablon custom.")}</div>`,
+about:()=>`<h1>About</h1><div class="text"><p>SMALL BUDGET adalah brand pakaian lokal dari Indonesia. Kami percaya gaya yang bagus tidak harus mahal.</p><p>Potongan santai, desain sederhana, harga yang ramah di kantong.</p></div>`,
+contact:()=>`<h1>Contact</h1><div class="text"><p>WhatsApp: +${WA}<br>Email: halo@smallbudget.example<br>Instagram: @smallbudget</p>${link("Chat lewat WhatsApp","Halo SMALL BUDGET!")}</div>`};
+const main=document.getElementById("main"),dlg=document.getElementById("dlg");
+function render(){const k=V[location.hash.slice(1)]?location.hash.slice(1):"new-arrivals";if(dlg.open)dlg.close();main.innerHTML=V[k]();
+document.querySelectorAll("nav a").forEach(a=>a.hash=="#"+k?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+function openP(p){let size="",qty=1;const isArt=p.k=="art",add={A3:50000,A2:125000},price=()=>p.h+(add[size]||0);
+dlg.innerHTML=`<button class="x" aria-label="Tutup">×</button><div class="det"><div class="pic">${art(p)}</div><div>
+<h2>${p.n}</h2><p><b id="hg">${rp(p.h)}</b></p><p style="color:var(--mut);margin-bottom:12px">${isArt?"Cetak di art paper, tanpa bingkai.":p.b+". Katun combed, potongan regular."}</p>
+Pilih ukuran<div class="sizes">${(isArt?["A4","A3","A2"]:["S","M","L","XL"]).map(s=>`<button aria-pressed="false">${s}</button>`).join("")}</div>
+${isArt?`<p style="font-size:14px;margin-bottom:14px">A4: 21 × 29,7 cm. A3: 29,7 × 42 cm. A2: 42 × 59,4 cm.</p>`:`<table><tr><th>cm</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr><tr><th>Lebar</th><td>50</td><td>53</td><td>56</td><td>59</td></tr><tr><th>Panjang</th><td>68</td><td>71</td><td>74</td><td>77</td></tr></table>`}
+<label>Jumlah<input id="q" type="number" min="1" value="1"></label><label>Nama<input id="nm"></label><label>Alamat kirim<input id="al"></label>
+<p id="msg" role="status" style="margin-bottom:10px;font-size:14px"></p><div class="act"><button class="btn" id="ord">Order via WhatsApp</button><button class="btn alt" id="cp">Salin pesanan</button></div></div></div>`;
+const $=s=>dlg.querySelector(s),msg=t=>$("#msg").textContent=t;
+$(".x").onclick=()=>dlg.close();
+dlg.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{size=b.textContent;msg("");$("#hg").textContent=rp(price());dlg.querySelectorAll(".sizes button").forEach(x=>x.setAttribute("aria-pressed",x==b))});
+const text=()=>{qty=Math.max(1,parseInt($("#q").value)||1);const n=$("#nm").value.trim(),a=$("#al").value.trim();
+if(!size||!n||!a){msg("Pilih ukuran, lalu isi nama dan alamat.");return}
+return`Halo SMALL BUDGET, saya mau order:\n${p.n}\nUkuran: ${size}\nJumlah: ${qty}\nTotal: ${rp(price()*qty)} (belum ongkir)\nNama: ${n}\nAlamat: ${a}`};
+$("#ord").onclick=()=>{const t=text();if(t)window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,"_blank","noopener")};
+$("#cp").onclick=async()=>{const t=text();if(!t)return;try{await navigator.clipboard.writeText(t);msg("Pesanan disalin.")}catch(e){msg(t)}};
+dlg.showModal()}
+main.onclick=e=>{const c=e.target.closest(".card");if(c)openP(P[c.dataset.i])};
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});render();
+</script>
+</body>
+</html>
